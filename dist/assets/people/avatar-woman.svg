@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Female profile illustration">
+  <defs>
+    <linearGradient id="bgWoman" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ecf2fa"/>
+      <stop offset="100%" stop-color="#dbe7f7"/>
+    </linearGradient>
+    <linearGradient id="suitWoman" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1b427d"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" fill="url(#bgWoman)"/>
+  <circle cx="96" cy="24" r="24" fill="#ffffff" fill-opacity="0.4"/>
+  <!-- Back hair silhouette -->
+  <path d="M34 52c0-17 11-28 26-28s26 11 26 28v26c0 5-4 8-9 8H43c-5 0-9-3-9-8V52z" fill="#1e293b"/>
+  <!-- Shoulders -->
+  <path d="M22 120c2-21 17-34 38-34s36 13 38 34H22z" fill="url(#suitWoman)"/>
+  <path d="M48 86c4 7 20 7 24 0 0 8-5 14-12 14s-12-6-12-14z" fill="#f8fafc"/>
+  <!-- Neck -->
+  <rect x="53" y="70" width="14" height="17" rx="6" fill="#64748b"/>
+  <!-- Head & Parted Hair -->
+  <circle cx="60" cy="52" r="19" fill="#475569"/>
+  <path d="M40 50c1-13 9-22 20-22s19 9 20 22c-5-7-12-11-20-11s-15 4-20 11z" fill="#1e293b"/>
+</svg>

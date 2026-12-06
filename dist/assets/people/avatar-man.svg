@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Male profile illustration">
+  <defs>
+    <linearGradient id="bgMan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8eff8"/>
+      <stop offset="100%" stop-color="#d7e4f4"/>
+    </linearGradient>
+    <linearGradient id="suitMan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1b427d"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" fill="url(#bgMan)"/>
+  <circle cx="96" cy="24" r="24" fill="#ffffff" fill-opacity="0.35"/>
+  <!-- Shoulders & Collar -->
+  <path d="M22 120c2-21 17-34 38-34s36 13 38 34H22z" fill="url(#suitMan)"/>
+  <path d="M49 86l11 14 11-14z" fill="#f8fafc"/>
+  <path d="M57 95h6l2 17h-10z" fill="#0ea5e9" fill-opacity="0.85"/>
+  <!-- Neck -->
+  <rect x="52" y="71" width="16" height="17" rx="6" fill="#64748b"/>
+  <!-- Head & Short Hair -->
+  <circle cx="60" cy="52" r="21" fill="#475569"/>
+  <path d="M39 50c0-14 9-24 21-24s21 9 21 22c-3-6-10-9-19-9-11 0-18 4-23 11z" fill="#1e293b"/>
+</svg>

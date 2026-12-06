@@ -961,7 +961,8 @@ p:last-child {
   border-color: var(--border-strong);
 }
 
-.shot.is-hidden {
+.shot.is-hidden,
+.committee-block.is-hidden {
   display: none;
 }
 
@@ -1025,84 +1026,165 @@ p:last-child {
 }
 
 /* =========================================
-   Modern Minimal 4:5 Portrait Cards (No Cheap Circles!)
+   Modern Stylish Profile Cards (Vector Avatars + Overlapping Frame)
    ========================================= */
-.portrait-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
-  gap: 1.15rem;
+.committee-role-block + .committee-role-block {
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
 }
 
-.portrait-card {
+.committee-role-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.committee-role-header h3 {
+  font-size: 1.04rem;
+  color: var(--nav-navy);
+}
+
+.role-count {
+  font: 700 0.72rem/1 var(--font-display);
+  color: var(--primary);
+  background: var(--bg-light);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.25rem 0.6rem;
+  white-space: nowrap;
+}
+
+.member-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16.25rem, 1fr));
+  gap: 1rem;
+}
+
+.member-card {
+  position: relative;
   background: var(--bg-white);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-top: 2px solid var(--nav-navy);
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
   transition:
-    transform 0.22s ease,
-    box-shadow 0.22s ease,
-    border-color 0.22s ease;
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s ease,
+    border-color 0.2s ease;
 }
 
-.portrait-card:hover {
+.member-card:hover {
   transform: translateY(-3px);
-  box-shadow: var(--shadow-hover);
-  border-color: var(--border-strong);
+  box-shadow: 0 12px 26px -6px rgba(15, 23, 42, 0.12);
+  border-color: rgba(27, 66, 125, 0.38);
+  border-top-color: var(--accent);
 }
 
-.portrait-frame {
-  aspect-ratio: 4 / 5;
+.member-card-banner {
+  height: 44px;
+  padding: 0.5rem 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  background: linear-gradient(135deg, #f4f7fb 0%, #e4effa 100%);
+  border-bottom: 1px solid rgba(203, 213, 225, 0.65);
+  transition: background 0.24s ease;
+}
+
+.member-card:hover .member-card-banner {
+  background: linear-gradient(135deg, #ebf2fc 0%, #d8e8fa 100%);
+}
+
+.member-role-chip {
+  font: 700 0.66rem/1 var(--font-display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--nav-navy);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  border-radius: 6px;
+  padding: 0.25rem 0.52rem;
+  white-space: nowrap;
+}
+
+.member-avatar {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 0.95rem;
+  border-radius: 14px;
   overflow: hidden;
-  background: #f1f5f9;
-  border-bottom: 1px solid var(--border);
+  border: 3px solid #ffffff;
+  background: #e8eff8;
+  box-shadow: 0 6px 16px rgba(27, 66, 125, 0.14);
+  position: relative;
+  z-index: 2;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.portrait-frame img {
+.member-card:hover .member-avatar {
+  transform: scale(1.05);
+}
+
+.member-avatar img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 18%;
-  transition: transform 0.45s ease;
-}
-
-.portrait-card:hover .portrait-frame img {
-  transform: scale(1.03);
-}
-
-.portrait-body {
-  padding: 0.85rem 0.95rem;
-}
-
-.portrait-role {
   display: block;
-  font-size: 0.73rem;
+}
+
+.member-body {
+  padding: 0.65rem 0.95rem 0.95rem;
+}
+
+.member-body h4,
+.member-body h3 {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--accent-link);
-  margin-bottom: 0.2rem;
+  line-height: 1.28;
+  color: var(--text-dark);
+  margin: 0;
 }
 
-.portrait-body h3 {
-  font-size: 0.96rem;
-  color: var(--primary-dark);
-  margin-bottom: 0.12rem;
-}
-
-.portrait-affil {
-  display: block;
-  font-size: 0.81rem;
+.member-affil {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  margin-top: 0.3rem;
+  font-size: 0.82rem;
+  line-height: 1.35;
   color: var(--text-muted);
 }
 
-.portrait-topic {
-  margin-top: 0.45rem;
+.member-affil::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+
+.member-topic {
+  margin-top: 0.5rem;
   padding-top: 0.45rem;
   border-top: 1px solid var(--border);
   font-size: 0.79rem;
   line-height: 1.42;
   color: var(--primary);
+}
+
+.tba-card-box {
+  background: var(--bg-light);
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
 }
 
 /* CVPR 2-column Clean Committee Lists */
@@ -1532,8 +1614,7 @@ footer {
     padding: 0.85rem 1rem;
   }
 
-  .grid-3,
-  .portrait-grid--3 {
+  .grid-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
