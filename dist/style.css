@@ -182,7 +182,7 @@ p:last-child {
 
 .site-header.is-scrolled {
   width: calc(100% - 1.5rem);
-  max-width: 72rem;
+  max-width: 76rem;
   transform: translateY(12px);
   border-color: rgba(203, 213, 225, 0.92);
   border-radius: 10px;
@@ -207,6 +207,7 @@ p:last-child {
   gap: 0.75rem 1rem;
   transition:
     min-height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
     padding-inline 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -214,17 +215,40 @@ p:last-child {
   min-height: 48px;
 }
 
+.site-header.is-scrolled > .wrap {
+  width: 100%;
+  max-width: 100%;
+  padding-inline: 1.35rem;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
+  flex: none;
+  gap: 0.18rem;
   color: var(--nav-navy);
   text-decoration: none;
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 1.08rem;
+  line-height: 1;
   letter-spacing: -0.02em;
-  padding-block: 0.45rem;
+  padding-block: 0.35rem;
   white-space: nowrap;
+}
+
+.brand-mark {
+  height: 24px;
+  width: auto;
+  flex: none;
+  object-fit: contain;
+  margin-right: -1px;
+}
+
+.brand span {
+  display: inline-block;
+  line-height: 1;
+  transform: translateY(1px);
 }
 
 .brand:hover {
@@ -365,67 +389,84 @@ p:last-child {
   margin: 0.25rem 0.5rem;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* =========================================
-   Aligned Architectural Hero + Floating Vista Dock
+   Centered Identity Hero + Partner Logos + Floating Vista Dock
    ========================================= */
 .hero-section {
   background: var(--bg-white);
-  padding-block: 1.25rem 1.65rem;
+  padding-block: 1rem 1.35rem;
   border-bottom: 1px solid var(--border);
 }
 
-.cvpr-hero-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 0.85rem 1.5rem;
-  padding-bottom: 1.05rem;
+.site-header > .wrap,
+.hero-section > .wrap {
+  width: min(86%, 80rem);
 }
 
-.cvpr-hero-heading h1 {
-  font-size: clamp(1.95rem, 3.2vw, 2.7rem);
-  letter-spacing: -0.025em;
-  line-height: 1.08;
-  color: var(--nav-navy);
+.hero-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 1rem;
+}
+
+.hero-conference-logo {
+  width: clamp(132px, min(14vw, 17vh), 184px);
+  height: auto;
+  object-fit: contain;
+  transform: translateX(2px);
 }
 
 .cvpr-hero-sub {
-  margin: 0.3rem 0 0;
-  font-size: 0.92rem;
+  margin: 0.22rem 0 0;
+  font-size: 0.9rem;
   color: var(--text-muted);
 }
 
-.cvpr-hero-badges {
+.hero-partner-logos {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
-}
-
-.cvpr-hero-badge {
-  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  background: var(--bg-light);
-  border: 1px solid var(--border);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-  border-radius: 8px;
-  padding: 0.45rem 0.85rem;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--primary-dark);
-  text-decoration: none;
+  justify-content: center;
+  gap: 0.5rem 0.7rem;
+  margin-top: 0.65rem;
 }
 
-.cvpr-hero-badge:hover {
-  text-decoration: none;
-  border-color: var(--nav-navy);
-  color: var(--nav-navy);
-  background: var(--bg-white);
+.hero-partner-logos img {
+  height: 62px;
+  width: auto;
+  object-fit: contain;
 }
 
-.cvpr-hero-badge .icon {
-  color: var(--accent-link);
+.hero-partner-logos img.hero-logo-jammu {
+  height: 69px;
+}
+
+@media (min-width: 44rem) {
+  .hero-partner-logos {
+    gap: 0.65rem 0.85rem;
+  }
+
+  .hero-partner-logos img {
+    height: clamp(70px, 10.5vh, 92px);
+  }
+
+  .hero-partner-logos img.hero-logo-jammu {
+    height: clamp(78px, 11.6vh, 102px);
+  }
 }
 
 .cvpr-hero-frame {
@@ -609,8 +650,38 @@ p:last-child {
 }
 
 @media (min-width: 56rem) {
+  .hero-section {
+    height: calc(100dvh - 56px);
+    min-height: 580px;
+    max-height: 860px;
+    display: flex;
+    flex-direction: column;
+    padding-block: 0.85rem 1.25rem;
+  }
+
+  .hero-section > .wrap {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-identity {
+    flex: none;
+    padding-bottom: 0.95rem;
+  }
+
+  .cvpr-hero-frame {
+    flex: 1 1 0;
+    min-height: 290px;
+    display: flex;
+    flex-direction: column;
+  }
+
   .hero-slides {
-    height: clamp(340px, 52vh, 500px);
+    flex: 1 1 0;
+    height: 100%;
+    min-height: 290px;
   }
 
   .hero-slides::after {
@@ -647,6 +718,48 @@ p:last-child {
     box-shadow:
       0 12px 32px rgba(15, 23, 42, 0.16),
       0 2px 6px rgba(15, 23, 42, 0.06);
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero-caption-bar {
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+    padding: 0.45rem 0.65rem;
+  }
+
+  .hero-caption-meta {
+    flex: 1 1 auto;
+  }
+
+  #hero-caption {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .vista-controls,
+  .vista-tabs {
+    flex-wrap: nowrap;
+  }
+
+  .vista-controls {
+    flex: none;
+    gap: 0.3rem;
+  }
+
+  .vista-tabs {
+    gap: 0.2rem;
+  }
+
+  .vista-tab {
+    padding: 0.18rem 0.3rem;
+    font-size: 0.63rem;
+  }
+
+  .vista-arrow {
+    width: 24px;
+    height: 24px;
   }
 }
 
@@ -1669,6 +1782,27 @@ footer {
 
   .shot--ribbon .shot-media {
     aspect-ratio: 3.4 / 1;
+  }
+}
+
+@media (min-width: 62rem) and (max-width: 69rem) {
+  .site-header.is-scrolled {
+    width: calc(100% - 1.5rem);
+  }
+
+  .site-header.is-scrolled > .wrap {
+    padding-inline: 1rem;
+  }
+
+  #main-nav {
+    gap: 0.06rem;
+  }
+
+  .nav-link,
+  .nav-trigger,
+  .year-pill {
+    font-size: 0.82rem;
+    padding: 0.42rem 0.42rem;
   }
 }
 

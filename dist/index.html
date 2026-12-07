@@ -14,7 +14,10 @@
 
   <header class="site-header">
     <div class="wrap header-in">
-      <a class="brand" href="index.html">ICVGIP 2027</a>
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="assets/logos/logo_icvgip_without_text.png" width="1536" height="742" alt="">
+        <span>ICVGIP 2027</span>
+      </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
         <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
         Menu
@@ -98,50 +101,45 @@
   </header>
 
   <main id="main">
-    <!-- Aligned Architectural Hero: Header + Site-Aligned Panorama + Floating Vista Dock -->
+    <!-- Centered Identity + Partner Logos Hero + Aligned Panorama -->
     <section class="hero-section">
       <div class="wrap">
-        <div class="cvpr-hero-heading">
-          <div>
-            <h1>ICVGIP 2027</h1>
-            <p class="cvpr-hero-sub">18th Indian Conference on Computer Vision, Graphics and Image Processing</p>
-          </div>
-          <div class="cvpr-hero-badges">
-            <a class="cvpr-hero-badge" href="venue.html">
-              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-              <span>IIT Jammu, J&amp;K</span>
-            </a>
-            <a class="cvpr-hero-badge" href="dates.html">
-              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18"/></svg>
-              <span>December 10–13, 2027</span>
-            </a>
+        <div class="hero-identity">
+          <h1 class="sr-only">ICVGIP 2027</h1>
+          <img class="hero-conference-logo" src="assets/logos/logo_icvgip.png" width="1536" height="1024" fetchpriority="high" alt="ICVGIP 2027">
+          <p class="cvpr-hero-sub">18th Indian Conference on Computer Vision, Graphics and Image Processing</p>
+          <div class="hero-partner-logos" aria-label="Organizing and partner institutions">
+            <img class="hero-logo-jammu" src="assets/logos/logo_IIT_Jammu.png" width="315" height="318" alt="IIT Jammu">
+            <img src="assets/logos/logo_IIT_Kanpur.jpeg" width="287" height="279" alt="IIT Kanpur">
+            <img src="assets/logos/logo_CSIR.png" width="216" height="215" alt="CSIR India">
+            <img src="assets/logos/logo_NIT_Jalandhar.jpeg" width="210" height="217" alt="NIT Jalandhar">
           </div>
         </div>
 
         <div class="cvpr-hero-frame">
           <div class="hero-slides">
-            <img class="hero-slide is-active" data-vista="0" src="assets/gallery/Patnitop-jammu-%26-kashmir.jpeg" width="1280" height="720" fetchpriority="high" alt="Snow-dusted Patnitop ridge overlooking pine forests and Himalayan peaks in Jammu division">
+            <img class="hero-slide" data-vista="0" src="assets/gallery/Patnitop-jammu-%26-kashmir.jpeg" width="1280" height="720" loading="lazy" alt="Snow-dusted Patnitop ridge overlooking pine forests and Himalayan peaks in Jammu division">
             <img class="hero-slide" data-vista="1" src="assets/gallery/chenab-bridge-mist.jpg" width="1200" height="630" loading="eager" alt="Chenab Rail Bridge rising through morning clouds in Reasi, Jammu division">
             <img class="hero-slide" data-vista="2" src="assets/mountain-panorama.webp" width="3840" height="1187" loading="lazy" alt="Snow-covered Pir Panjal Himalayan mountain range under clear blue sky in Jammu and Kashmir">
             <img class="hero-slide" data-vista="3" src="assets/gallery/aru-valley.webp" width="4000" height="1800" loading="lazy" alt="High-altitude alpine glacial lake surrounded by rugged peaks near Aru Valley, Kashmir">
             <img class="hero-slide" data-vista="4" src="assets/gallery/gulmarg-meadow.webp" width="1920" height="811" loading="lazy" alt="Snow-blanketed meadow and frosted conifer ridge in Gulmarg under crisp blue skies">
-            <img class="hero-slide" data-vista="5" src="assets/gallery/dal-lake-golden.webp" width="2240" height="1260" loading="lazy" alt="Golden wooden shikara gliding across mirror-calm Dal Lake with the Zabarwan mountains behind">
+            <img class="hero-slide is-active" data-vista="5" src="assets/gallery/dal-lake-golden.webp" width="2240" height="1260" fetchpriority="high" alt="Golden wooden shikara gliding across mirror-calm Dal Lake with the Zabarwan mountains behind">
             <img class="hero-slide" data-vista="6" src="assets/gallery/pahalgam-valley.jpg" width="1360" height="396" loading="lazy" alt="Panoramic view of the turquoise Lidder river winding through conifer-clad Pahalgam valley">
           </div>
           <div class="hero-dock-wrap">
             <div class="hero-caption-bar">
               <div class="hero-caption-meta">
-                <span class="hero-counter" id="hero-index">01 / 07</span>
-                <span id="hero-caption">Patnitop Ridge · Jammu Division, J&amp;K</span>
+                <span class="hero-counter" id="hero-index">06 / 07</span>
+                <span id="hero-caption">Morning Reflections on Dal Lake · Srinagar, Kashmir</span>
               </div>
               <div class="vista-controls">
                 <div class="vista-tabs" role="group" aria-label="Switch host region panorama">
-                  <button type="button" class="vista-tab is-active" data-vista="0" data-caption="Patnitop Ridge · Jammu Division, J&amp;K" aria-pressed="true">Patnitop</button>
+                  <button type="button" class="vista-tab" data-vista="0" data-caption="Patnitop Ridge · Jammu Division, J&amp;K" aria-pressed="false">Patnitop</button>
                   <button type="button" class="vista-tab" data-vista="1" data-caption="Chenab Rail Bridge (359m) · Reasi, Jammu Division" aria-pressed="false">Chenab Bridge</button>
                   <button type="button" class="vista-tab" data-vista="2" data-caption="Pir Panjal Snowline · Jammu and Kashmir, India" aria-pressed="false">Pir Panjal</button>
                   <button type="button" class="vista-tab" data-vista="3" data-caption="High-Altitude Alpine Tarn · Aru Valley, Kashmir" aria-pressed="false">Aru Lake</button>
                   <button type="button" class="vista-tab" data-vista="4" data-caption="Winter Meadow &amp; Conifer Ridge · Gulmarg, Kashmir" aria-pressed="false">Gulmarg</button>
-                  <button type="button" class="vista-tab" data-vista="5" data-caption="Morning Reflections on Dal Lake · Srinagar, Kashmir" aria-pressed="false">Dal Lake</button>
+                  <button type="button" class="vista-tab is-active" data-vista="5" data-caption="Morning Reflections on Dal Lake · Srinagar, Kashmir" aria-pressed="true">Dal Lake</button>
                   <button type="button" class="vista-tab" data-vista="6" data-caption="Lidder River Gorge · Pahalgam Valley, Kashmir" aria-pressed="false">Pahalgam</button>
                 </div>
                 <div class="vista-step">

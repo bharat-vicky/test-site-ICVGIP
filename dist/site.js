@@ -138,7 +138,7 @@ const heroNext = document.querySelector('#hero-next');
 
 if (vistaButtons.length && heroSlides.length) {
   const SLIDE_DURATION = 3500;
-  let currentVista = 0;
+  let currentVista = 5;
   let slideTimer = null;
 
   function restartProgress() {
@@ -200,7 +200,7 @@ if (vistaButtons.length && heroSlides.length) {
     });
   }
 
-  showVista(0);
+  showVista(currentVista);
   scheduleNext();
 }
 
