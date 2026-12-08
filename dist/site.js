@@ -108,21 +108,32 @@ document.addEventListener('keydown', (event) => {
 /* Subtle CVPR Scroll Reveal */
 const revealEls = Array.from(document.querySelectorAll('.reveal'));
 if (revealEls.length) {
+  const showEl = (el) => el.classList.add('is-visible');
+  const isVisibleInView = (el) => {
+    const r = el.getBoundingClientRect();
+    return r.top <= window.innerHeight && r.bottom >= 0;
+  };
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
+          if (entry.isIntersecting || isVisibleInView(entry.target)) {
+            showEl(entry.target);
             io.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0, rootMargin: '0px' }
     );
-    revealEls.forEach((el) => io.observe(el));
+    revealEls.forEach((el) => {
+      if (isVisibleInView(el)) {
+        showEl(el);
+      } else {
+        io.observe(el);
+      }
+    });
   } else {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
+    revealEls.forEach(showEl);
   }
 }
 
