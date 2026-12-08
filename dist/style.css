@@ -27,8 +27,8 @@
   --primary-light: #64748b;
   --accent: #0ea5e9;
   --accent-link: #0284c7;
-  --btn-blue: #0d6efd;
-  --btn-blue-hover: #0b5ed7;
+  --btn-blue: var(--nav-navy);
+  --btn-blue-hover: var(--nav-navy-dark);
   --text-dark: #1e293b;
   --text-muted: #64748b;
   --bg-light: #f8fafc;
@@ -95,9 +95,9 @@ h2,
 h3,
 h4,
 caption {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   color: var(--primary-dark);
-  line-height: 1.2;
+  line-height: 1.25;
   margin: 0;
   font-weight: 700;
 }
@@ -406,7 +406,7 @@ p:last-child {
    ========================================= */
 .hero-section {
   background: var(--bg-white);
-  padding-block: 1rem 1.35rem;
+  padding-block: 1.65rem 1.35rem;
   border-bottom: 1px solid var(--border);
 }
 
@@ -420,19 +420,40 @@ p:last-child {
   flex-direction: column;
   align-items: center;
   text-align: center;
+  gap: 0.06rem;
   padding-bottom: 1rem;
 }
 
 .hero-conference-logo {
-  width: clamp(132px, min(14vw, 17vh), 184px);
+  width: clamp(142px, min(15vw, 18.5vh), 205px);
   height: auto;
   object-fit: contain;
-  transform: translateX(2px);
+  transform: translateX(0.5px);
+  margin-bottom: 0.04rem;
+}
+
+.hero-dates,
+.hero-host {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(1.12rem, min(1.5vw, 2.35vh), 1.38rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: #5d889c;
+}
+
+.hero-dates sup {
+  font-size: 0.62em;
+  font-weight: 700;
+  line-height: 0;
+  vertical-align: 0.38em;
 }
 
 .cvpr-hero-sub {
-  margin: 0.22rem 0 0;
+  margin: 0.16rem 0 0;
   font-size: 0.9rem;
+  line-height: 1.25;
   color: var(--text-muted);
 }
 
@@ -472,10 +493,13 @@ p:last-child {
 .cvpr-hero-frame {
   position: relative;
   width: 100%;
-  border-radius: 0;
+  border-radius: 16px;
   border: 1px solid var(--border);
-  box-shadow: var(--shadow-card);
+  box-shadow:
+    0 12px 30px rgba(15, 23, 42, 0.08),
+    0 2px 8px rgba(15, 23, 42, 0.04);
   overflow: hidden;
+  isolation: isolate;
   background: #e2e8f0;
 }
 
@@ -656,7 +680,7 @@ p:last-child {
     max-height: 860px;
     display: flex;
     flex-direction: column;
-    padding-block: 0.85rem 1.25rem;
+    padding-block: clamp(1.65rem, 3.4vh, 2.35rem) 1.25rem;
   }
 
   .hero-section > .wrap {
@@ -1127,7 +1151,7 @@ p:last-child {
 
 .shot figcaption strong {
   display: block;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 0.86rem;
   color: var(--primary-dark);
 }
@@ -1255,7 +1279,7 @@ p:last-child {
 
 .member-body h4,
 .member-body h3 {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 0.98rem;
   font-weight: 700;
   line-height: 1.28;
@@ -1396,7 +1420,7 @@ td {
 thead th {
   background: var(--bg-light);
   color: var(--primary-dark);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 0.82rem;
   font-weight: 700;
 }
